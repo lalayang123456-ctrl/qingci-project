@@ -401,7 +401,7 @@ function detail(d){
 }
 
 function info(){pop('<div class="detail"><h2>观瓷 · 导览</h2><p>可按馆藏机构、纹样、年代、器型组合筛选，也可在搜索框直接输入关键词（如“大都会”、“浙江”、“龙纹”、“秘色瓷”）。点开馆藏照片后，再点一次可以放大细看。</p><p>本页收录来自克利夫兰艺术博物馆、大都会艺术博物馆、维多利亚与阿尔伯特博物馆、浙江省博物馆、中国国家博物馆、上海博物馆、史密森尼弗利尔美术馆及旧金山亚洲艺术博物馆的真实越窑青瓷馆藏影像，每件均注明所属博物馆与原始记录链接。</p><p>相关视频支持站内直接播放或网页嵌入预览（涵盖央视纪录片、卫视国宝专栏、上林湖遗址探访、Smarthistory 英文讲解及本站教学样片），并保留原视频跳转链接与来源标注。</p><p>首页花瓣口碗为视觉创作示意，不参与馆藏检索。3D 展厅内的盖盒依据克利夫兰馆藏制作。瓷器答疑仅演示交互。</p></div>',true)}
-$('about').onclick=$('artNote').onclick=info;
+$('about').onclick=info;
 
 function showModel(){const url='yue-box-preview.html#'+(document.body.classList.contains('dark')?'nocturne':'embedded');if($('viewer').getAttribute('src')!==url)$('viewer').src=url}
 $('night').onclick=()=>{$('night').setAttribute('aria-pressed',document.body.classList.toggle('dark'));if(!$('gallery').hidden)showModel()};
