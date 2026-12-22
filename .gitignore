@@ -1,0 +1,21 @@
+# Secrets and local environment
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Archives and temporary files
+*.zip
+*.tar.gz
+*.log
+*.tmp
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/
