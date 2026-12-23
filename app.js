@@ -269,25 +269,27 @@ const rawItems=[
 ];
 
 const schoolSource='慈职青瓷图片库';
+const STUDENT=3;
+const media=['全部','图片','视频','学生作品'];
 for(const photo of window.cizhiPhotos){
  const path='media/cizhi/'+photo.id;
  rawItems.push({...photo,school:true,museum:schoolSource,sourceName:schoolSource,
-  date:photo.period==='其他'?'年代未标注':photo.period,
+  date:'',filterMuseum:[],
   url:path+'-sm.jpg',sourceUrl:path+'.jpg',fit:'contain',bg:'var(--mint)'});
 }
 
 const data=rawItems.map((item,i)=>{
  const museums=item.filterMuseum!==undefined?item.filterMuseum:[item.museum];
- const main=[museums,item.pattern.split(' '),item.period.split(' '),item.form.split(' ')];
+ const main=[museums,item.pattern.split(' '),item.school?[]:item.period.split(' '),item.form.split(' ')];
  const groups=item.extraGroup?[main,item.extraGroup]:[main];
- const type=item.video?2:1;
- const origin=item.video?item.sourceName.replace(/（.*?）/g,''):item.museum;
+ const type=item.school?STUDENT:item.video?2:1;
+ const origin=item.video?item.sourceName.replace(/（.*?）/g,''):item.school?media[STUDENT]:item.museum;
  return {...item,ref:i+1,type,origin,groups};
 });
 
 const names=['来源','纹样','年代','器型'];
 const preferredOrder=[
- [schoolSource,'克利夫兰艺术博物馆','大都会艺术博物馆','维多利亚与阿尔伯特博物馆','浙江省博物馆','中国国家博物馆','上海博物馆','史密森尼弗利尔美术馆','旧金山亚洲艺术博物馆'],
+ ['克利夫兰艺术博物馆','大都会艺术博物馆','维多利亚与阿尔伯特博物馆','浙江省博物馆','中国国家博物馆','上海博物馆','史密森尼弗利尔美术馆','旧金山亚洲艺术博物馆'],
  ['花卉纹','莲花纹','莲瓣纹','莲蓬纹','叶纹','蕉叶纹','竹纹','山水纹','云纹','波浪纹','鸟纹','兔纹','蛇纹','龙纹','瑞兽纹','动物造型'],
  ['晋代','南朝','唐代','五代','宋代'],
  ['碗','盘','壶','盒','杯','罐','瓶','炉','尊','盏','茶器','壶承','香器','花器','文房用具','水洗','水盂','砚池']
@@ -298,9 +300,9 @@ const options=preferredOrder.map((order,i)=>{
  const other=values.delete('其他');
  return [...sorted,...values,...(other?['其他']:[])];
 });
-const media=['全部','图片','视频'];
+const studentOptions=options.map((values,i)=>values.filter(value=>data.some(d=>d.school&&d.groups[0][i].includes(value))));
 let facet=[[],[],[],[]],kind=0,layout='tiles',opened=-1;
-if(new URLSearchParams(location.search).get('source')==='cizhi')facet[0]=[schoolSource];
+if(new URLSearchParams(location.search).get('source')==='cizhi')kind=STUDENT;
 const filters=$('filters');
 const restricted=()=>facet.some(g=>g.length)||$('q').value.trim()||kind;
 const num=n=>String(n).padStart(2,'0');
@@ -313,16 +315,33 @@ function matches(d,groups=facet){
  return d.groups.some(g=>groups.every((wanted,i)=>!wanted.length||wanted.some(t=>g[i].includes(t)))&&words.every(w=>{
   if(options.some(a=>a.includes(w)))return g.some(values=>values.includes(w));
   return [
-   d.school?'慈溪职业高级中学 青瓷':'越窑青瓷',d.name,d.fileName||'',d.keywords||'',d.note,d.museum,d.city||'',d.accession||'',d.sourceName,media[d.type],...g.flat()
+   d.school?'慈溪职业高级中学 青瓷 图片':'越窑青瓷',d.name,d.fileName||'',d.keywords||'',d.note,d.museum,d.city||'',d.accession||'',d.sourceName,media[d.type],...g.flat()
   ].some(s=>s.toLowerCase().includes(w));
  }));
 }
 
+// Student photographs have no museum or historical period.
+function studentFacets(){
+ return [[],facet[1],[],facet[3]];
+}
+function setKind(next){
+ if(next===STUDENT)facet=studentFacets();
+ if(kind===STUDENT||next===STUDENT){
+  const url=new URL(location.href);
+  if(next===STUDENT)url.searchParams.set('source','cizhi');
+  else url.searchParams.delete('source');
+  if(location.protocol!=='file:')history.replaceState(null,'',url);
+ }
+ kind=next;opened=-1;
+}
 function draw(){
  const matched=data.filter(d=>matches(d)),current=matched.filter(d=>!kind||d.type===kind);
- $('media').innerHTML=media.map((label,i)=>'<button data-type="'+i+'" aria-pressed="'+(kind===i)+'">'+label+'<sup>'+num(matched.filter(d=>!i||d.type===i).length)+'</sup></button>').join('');
- filters.innerHTML=names.map((label,i)=>'<div class="filter"><button data-facet="'+i+'" class="'+(facet[i].length?'active':'')+'" aria-expanded="'+(opened===i)+'">'+label+(facet[i].length?' '+facet[i].length:'')+icon('down')+'</button>'+
- (opened!==i?'':'<div class="options">'+['全部',...options[i]].map((name,j)=>{
+ const shared=studentFacets();
+ const counts=media.map((_,i)=>i===STUDENT?data.filter(d=>d.school&&matches(d,shared)).length:matched.filter(d=>!i||d.type===i).length);
+ $('media').innerHTML=media.map((label,i)=>'<button data-type="'+i+'" aria-pressed="'+(kind===i)+'">'+label+'<sup>'+num(counts[i])+'</sup></button>').join('');
+ const menus=kind===STUDENT?studentOptions:options;
+ filters.innerHTML=names.map((label,i)=>!menus[i].length?'':'<div class="filter"><button data-facet="'+i+'" class="'+(facet[i].length?'active':'')+'" aria-expanded="'+(opened===i)+'">'+label+(facet[i].length?' '+facet[i].length:'')+icon('down')+'</button>'+
+ (opened!==i?'':'<div class="options">'+['全部',...menus[i]].map((name,j)=>{
   const selected=j?facet[i].includes(name):!facet[i].length;
   const n=data.filter(d=>(!kind||d.type===kind)&&matches(d,facet.map((v,t)=>i===t?(j?[name]:[]):v))).length;
   return '<button aria-pressed="'+selected+'" data-select="'+name+'">'+name+'<small>'+n+'</small>'+(selected?' ✓':'')+'</button>'
@@ -342,18 +361,18 @@ function draw(){
    '<span class="photo"'+bgStyle+'><img src="'+d.url+'" alt="" loading="lazy" style="object-position:'+(d.pos||'center')+'">'+badge+'</span>'+
    '<span class="caption"><span class="byline">'+escapeText(d.name)+'<i>'+num(d.ref)+'</i></span>'+
    '<span class="meta">'+(d.school?'':escapeText(d.date)+'<i></i>')+escapeText(d.form==='其他'?'器型待定':d.form.replaceAll(' ','、'))+(d.pattern&&d.pattern!=='其他'?'<i></i>'+escapeText(d.pattern.replaceAll(' ',' · ')):'')+'</span>'+
-   '<span class="origin">'+escapeText(d.origin)+'</span></span></button>';
- }).join('')||'<div class="empty">这组条件下还没有资料。<br><button data-reset>查看全部</button></div>';
+   (d.school&&kind===STUDENT?'':'<span class="origin">'+escapeText(d.origin)+'</span>')+'</span></button>';
+ }).join('')||'<div class="empty">这组条件下还没有资料。<br><button data-reset>清空筛选</button></div>';
 }
 
-function home(){kind=0;facet=[[],[],[],[]];$('q').value='';opened=-1;draw()}
+function home(){if(kind!==STUDENT)setKind(0);facet=[[],[],[],[]];$('q').value='';opened=-1;draw()}
 function closeMenu(){if(opened<0)return;opened=-1;filters.querySelector('.options')?.remove();filters.querySelector('[aria-expanded=true]')?.setAttribute('aria-expanded','false')}
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!filters.contains(e.target))closeMenu();if(!b)return;
  const t=b.dataset;
  if('done' in t){const idx=opened;closeMenu();filters.querySelector('[data-facet="'+idx+'"]').focus({preventScroll:true})}
- if('type' in t){kind=+t.type;draw()}
+ if('type' in t){setKind(+t.type);draw()}
  if('facet' in t){opened=opened===+t.facet?-1:+t.facet;draw();filters.querySelector('[data-facet="'+t.facet+'"]').focus({preventScroll:true})}
  if(t.select){
   const g=facet[opened];
@@ -420,10 +439,10 @@ function detail(d){
  const modelId=exhibitId(d);
  if(modelId&&$('gallery').hidden)links.push('<a href="#gallery/'+modelId+'">观察立体模型 ↗</a>');
  const tip=isExternalVideo?'<p class="embed-tip">如因当前网络环境无法直接加载嵌入播放器，可点击下方“前往原视频观看”跳转原站。</p>':'';
- pop('<div class="viewer">'+renderViewer(d)+'</div><div class="detail"><small>'+escapeText(d.date)+'　/　'+escapeText(d.form)+'　/　'+media[d.type]+'</small><h2>'+escapeText(d.name)+'</h2><p>'+escapeText(d.note)+'</p><div class="provenance">'+provRows.join('')+'</div>'+tip+'<div class="actions">'+links.join('')+'</div></div>');
+ pop('<div class="viewer">'+renderViewer(d)+'</div><div class="detail"><small>'+(d.school?'':escapeText(d.date)+'　/　')+escapeText(d.form.replaceAll(' ','、'))+'　/　'+media[d.type]+'</small><h2>'+escapeText(d.name)+'</h2><p>'+escapeText(d.note)+'</p><div class="provenance">'+provRows.join('')+'</div>'+tip+'<div class="actions">'+links.join('')+'</div></div>');
 }
 
-function info(){pop('<div class="detail"><h2>观瓷 · 导览</h2><p>在“来源”里选择“慈职青瓷图片库”，可以单独浏览校内作品。试试搜索“青岚入云”，或选择“竹纹”和“壶”。点开照片后，再点一次可以放大细看。</p><p>校内照片按画面逐张归类。同一张照片可能展示多件器物，纹样筛选也收录动物造型。暂时无法确定的类别归入“其他”。创作年代未标注的作品保留在年代的“其他”选项中。</p><p>本页收录来自克利夫兰艺术博物馆、大都会艺术博物馆、维多利亚与阿尔伯特博物馆、浙江省博物馆、中国国家博物馆、上海博物馆、史密森尼弗利尔美术馆及旧金山亚洲艺术博物馆的真实越窑青瓷馆藏影像，每件均注明所属博物馆与原始记录链接。</p><p>相关视频支持站内直接播放或网页嵌入预览（涵盖央视纪录片、卫视国宝专栏、上林湖遗址探访、Smarthistory 英文讲解及本站教学样片），并保留原视频跳转链接与来源标注。</p><p>首页花瓣口碗为视觉创作示意，不参与馆藏检索。3D 展厅收录十件据照片制作的教学模型，点击“原图对照”可并排观察。不可见部位为近似补全。瓷器答疑仅演示交互。</p></div>',true)}
+function info(){pop('<div class="detail"><h2>观瓷 · 导览</h2><p>点击“视频”右侧的“学生作品”，可按纹样和器型筛选慈职青瓷照片。试试搜索“青岚入云”，或选择“竹纹”和“壶”。点开照片后，再点一次可以放大细看。</p><p>校内照片按画面逐张归类。同一张照片可能展示多件器物，纹样筛选也收录动物造型。暂时无法确定的类别归入“其他”。</p><p>本页收录来自克利夫兰艺术博物馆、大都会艺术博物馆、维多利亚与阿尔伯特博物馆、浙江省博物馆、中国国家博物馆、上海博物馆、史密森尼弗利尔美术馆及旧金山亚洲艺术博物馆的真实越窑青瓷馆藏影像，每件均注明所属博物馆与原始记录链接。</p><p>相关视频支持站内直接播放或网页嵌入预览（涵盖央视纪录片、卫视国宝专栏、上林湖遗址探访、Smarthistory 英文讲解及本站教学样片），并保留原视频跳转链接与来源标注。</p><p>首页花瓣口碗为视觉创作示意，不参与馆藏检索。3D 展厅收录十件据照片制作的教学模型，点击“原图对照”可并排观察。不可见部位为近似补全。瓷器答疑仅演示交互。</p></div>',true)}
 $('about').onclick=info;
 
 const galleryView=createGallery();
