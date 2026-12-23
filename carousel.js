@@ -2,22 +2,21 @@
  const banner = document.querySelector('.front');
  const slides = [...banner.querySelectorAll('.hero-slide')];
  const controls = banner.querySelector('.hero-controls');
- const play = controls.querySelector('.hero-toggle');
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  const search = banner.querySelector('form');
- let current = 0, timer, visible = false, paused = reduced.matches, touch;
+ let current = 0, timer, visible = false, touch;
  const dots = slides.map((slide, i) => {
   const dot = document.createElement('button');
   dot.type = 'button';
   dot.className = 'hero-dot';
   dot.setAttribute('aria-label', '第 ' + (i + 1) + ' 张，' + slide.alt);
   dot.addEventListener('click', () => show(i));
-  controls.insertBefore(dot, play);
+  controls.append(dot);
   return dot;
  });
  function schedule() {
   clearTimeout(timer);
-  if (visible && !paused && !document.hidden && !touch && !search.matches(':focus-within')) {
+  if (visible && !reduced.matches && !document.hidden && !touch && !search.matches(':focus-within')) {
    timer = setTimeout(() => show(current + 1), 5000);
   }
  }
@@ -40,15 +39,7 @@
   }
   schedule();
  }
- function setPaused(value) {
-  paused = value;
-  play.classList.toggle('paused', paused);
-  play.title = paused ? '播放轮播' : '暂停轮播';
-  play.setAttribute('aria-label', play.title);
-  schedule();
- }
- play.addEventListener('click', () => setPaused(!paused));
- reduced.addEventListener('change', () => setPaused(reduced.matches));
+ reduced.addEventListener('change', schedule);
  controls.addEventListener('keydown', e => {
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
   e.preventDefault();
@@ -77,6 +68,5 @@
   schedule();
  }).observe(banner);
  dots[0].setAttribute('aria-pressed', 'true');
- setPaused(paused);
  controls.hidden = false;
 })();

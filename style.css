@@ -36,9 +36,6 @@ nav [aria-current]::after{content:"";position:absolute;width:18px;height:2px;bot
 .hero-dot:before{content:"";width:7px;height:7px;background:#244d4161;border-radius:50%;transition:transform .22s,background .22s}
 .hero-dot[aria-pressed=true]:before{background:#173f37;transform:scale(1.3)}
 .hero-dot:hover:before{transform:scale(1.35)}
-.hero-toggle{margin-left:4px}
-.hero-toggle:before{content:"";width:4px;height:10px;border-inline:2px solid currentColor}
-.hero-toggle.paused:before{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
 @media(max-width:1000px){
  .hero-bowl{left:20%;width:80%;mask-image:linear-gradient(90deg,transparent,#000 31%)}
  .hero-detail{mask-image:linear-gradient(90deg,transparent calc(39vw - var(--start)),#000 calc(63vw - var(--start)))}
