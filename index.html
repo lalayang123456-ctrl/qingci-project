@@ -5,8 +5,9 @@
 <link rel="icon" href="media/cxzg-emblem.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>慈溪职业高级中学 · 秘色工坊 | 越窑青瓷研习</title>
-<link rel="stylesheet" href="style.css?v=20261223-students">
+<link rel="stylesheet" href="style.css?v=20261223-carousel">
 <link rel="stylesheet" href="gallery.css">
+<script defer src="carousel.js"></script>
 <script defer src="cizhi.js"></script>
 <script defer src="gallery.js"></script>
 <script defer src="app.js?v=20261223-students"></script>
@@ -45,11 +46,21 @@
  </div>
 </header>
 <main id="collection">
- <section class="front">
+ <section class="front" aria-label="青瓷精选" aria-roledescription="图片轮播">
+  <div class="hero-images">
+   <img class="hero-slide hero-bowl is-current" src="celadon-light.png" alt="花瓣口碗" fetchpriority="high">
+   <img class="hero-slide hero-detail hero-frog" src="media/cizhi/cz-005.jpg" alt="荷趣，蛙形盖钮" aria-hidden="true" fetchpriority="low">
+   <img class="hero-slide hero-detail hero-cloud" src="media/cizhi/cz-027.jpg" alt="青岚入云，山水云纹" aria-hidden="true" fetchpriority="low">
+   <img class="hero-slide hero-detail hero-box" src="media/aam_box.jpg" alt="童子莲花纹盖盒" aria-hidden="true" fetchpriority="low">
+   <img class="hero-slide hero-detail hero-lotus" src="media/cizhi/cz-019.jpg" alt="莲韵，莲花浮雕" aria-hidden="true" fetchpriority="low">
+  </div>
   <div class="wrap cover">
    <div class="kicker">YUE CELADON <span></span> ARCHIVE</div>
    <h1>越窑青瓷<span class="seal" aria-hidden="true">越<br>窑</span></h1>
    <form id="search" role="search"><svg><use href="#glass"/></svg><input type="search" id="q" aria-label="搜索资料" placeholder="搜索作品、纹样、年代或器型" autocomplete="off"><button type="button" id="shortcut" title="按 / 搜索" aria-label="搜索">/</button></form>
+  </div>
+  <div class="hero-controls" role="group" aria-label="切换图片" hidden>
+   <button type="button" class="hero-toggle" aria-label="暂停轮播"></button>
   </div>
  </section>
  <div id="bar">
