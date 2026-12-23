@@ -2,10 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="media/cxzg-emblem.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>慈溪职业高级中学 · 秘色工坊 | 越窑青瓷研习</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=20261223">
+<link rel="stylesheet" href="gallery.css">
+<script defer src="cizhi.js"></script>
+<script defer src="gallery.js"></script>
+<script defer src="app.js?v=20261223"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -45,7 +49,7 @@
   <div class="wrap cover">
    <div class="kicker">YUE CELADON <span></span> ARCHIVE</div>
    <h1>越窑青瓷<span class="seal" aria-hidden="true">越<br>窑</span></h1>
-   <form id="search" role="search"><svg><use href="#glass"/></svg><input type="search" id="q" aria-label="搜索资料" placeholder="搜索纹样、年代、器型或博物馆" autocomplete="off"><button type="button" id="shortcut" title="按 / 搜索" aria-label="搜索">/</button></form>
+   <form id="search" role="search"><svg><use href="#glass"/></svg><input type="search" id="q" aria-label="搜索资料" placeholder="搜索作品、纹样、年代或器型" autocomplete="off"><button type="button" id="shortcut" title="按 / 搜索" aria-label="搜索">/</button></form>
   </div>
  </section>
  <div id="bar">
@@ -61,13 +65,37 @@
   <div id="tags" hidden></div>
   <div id="result" aria-live="polite" class="sr"></div><div id="items"></div>
  </section>
- <footer class="wrap"><small>多馆开放馆藏与公共领域影像　/　克利夫兰 · 大都会 · V&amp;A · 浙博 · 国博等</small><button id="top">返回顶部 ↑</button></footer>
+ <footer class="wrap"><small>慈职青瓷图片库　/　克利夫兰 · 大都会 · V&amp;A · 浙博 · 国博等馆藏影像</small><button id="top">返回顶部 ↑</button></footer>
 </main>
 <main class="wrap exhibit" id="gallery" hidden>
- <div class="kicker">3D GALLERY <span></span> 01</div>
- <div class="exhead"><h1>越窑青瓷盖盒</h1><p>五代　/　直径 13 cm　通高 4.5 cm</p></div>
- <iframe title="五代盖盒交互模型" id="viewer"></iframe>
- <div class="exhead"><p>根据馆藏照片制作的教学示意，侧壁与接缝为近似表现。</p><a href="yue-box-preview.html" target="_blank" rel="noopener">独立查看 ↗</a></div>
+ <div class="kicker">3D GALLERY <span></span> <b id="gCount"></b></div>
+ <div class="exhead">
+  <h1 id="gName"></h1>
+  <div class="gNav">
+   <button id="gPrev" aria-label="上一件">←</button><button id="gNext" aria-label="下一件">→</button>
+  </div>
+ </div>
+ <div class="gLayout">
+  <section id="gStudio" aria-label="模型观察区">
+   <div id="gCompare">
+    <div class="gSpace">
+     <canvas id="gCanvas" tabindex="0"></canvas>
+     <span role="status" id="gStatus">正在加载模型…</span>
+    </div>
+    <button id="gPhoto" hidden title="查看大图"><img alt=""></button>
+   </div>
+   <div class="gTop">
+    <button id="gPair" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M12 4v16M3 16l5-6 4 5"/></svg>原图对照</button>
+    <button id="gExpand" aria-label="全屏查看" title="全屏查看"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M16 21h5v-5"/></svg></button>
+   </div>
+   <div class="gTools">
+    <span class="gMouse">拖动旋转　滚轮缩放　右键平移</span><span class="gTouch">单指旋转　双指缩放或平移</span>
+    <div><button id="gOut" aria-label="缩小">−</button><button id="gIn" aria-label="放大">+</button><button id="gReset">复位</button></div>
+   </div>
+  </section>
+  <div id="gList" role="group" aria-label="十件展品"></div>
+ </div>
+ <div class="gNotes"><div><b id="gSource"></b><p id="gHint"></p></div><button id="gInfo">查看原图与资料 ↗</button></div>
 </main>
 <main id="ask" class="wrap" hidden>
  <aside><button class="newThread" type="button">＋　新对话</button><div id="threads"></div></aside>

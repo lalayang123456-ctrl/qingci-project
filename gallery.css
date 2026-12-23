@@ -1,0 +1,57 @@
+.exhibit{padding-top:26px;padding-bottom:24px}
+#gCount{font-weight:500;color:var(--rust)}
+.exhibit .exhead{margin:10px 0 20px;align-items:center;flex-wrap:nowrap}
+.exhibit h1{font:600 clamp(24px,2.25vw,37px)/1.4 var(--serif)}
+.gNav{display:flex;gap:9px}
+.gNav button{border:1px solid var(--line);border-radius:50%;width:42px;height:42px;font:22px Arial}
+.gNav button:hover{border-color:var(--rust)}
+.gLayout{display:grid;grid-template-columns:minmax(0,1fr) clamp(275px,25vw,375px);gap:clamp(22px,3vw,50px);height:clamp(530px,68vh,800px)}
+#gStudio{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at 48% 37%,#f4f6ed,#d5e2da);isolation:isolate}
+.dark #gStudio{background:radial-gradient(ellipse at 48% 37%,#51625b,#1c2e2a)}
+#gCompare{position:absolute;inset:46px 0 55px;display:flex;align-items:stretch}
+.gSpace,#gPhoto{position:relative;min-width:0;min-height:0;flex:1}
+#gPhoto{border-left:1px solid #83988f6e;padding:12px;cursor:zoom-in}
+#gPhoto img{position:absolute;width:92%;height:94%;object-fit:contain}
+#gCanvas{position:absolute;width:100%;height:100%;inset:0;display:block;cursor:grab;touch-action:none;filter:drop-shadow(0 13px 12px #142c2026)}
+#gCanvas:active{cursor:grabbing}
+#gStatus{position:absolute;inset:0;display:grid;place-items:center;padding:18px;color:var(--text);font-size:14px;text-align:center}
+.gTop,.gTools{position:absolute;inset:12px 18px auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none;font-size:14px}
+.gTop button,.gTools button{pointer-events:auto;min-height:38px;min-width:38px}
+.gTop svg{width:18px;height:18px}
+#gPair[aria-pressed=true]{color:var(--rust)}
+.gTools{top:auto;bottom:12px;color:var(--text);font-size:13px}
+.gTools div{display:flex;align-items:center;background:var(--paper);border-radius:4px}
+.gTools button{font:22px Arial;color:var(--ink)}
+.gTools button:hover{color:var(--rust)}
+#gReset{font:14px var(--sans);width:64px;position:relative}
+#gReset:before{position:absolute;left:0;content:"";height:15px;border-left:1px solid var(--line)}
+.gTouch{display:none}
+#gList{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:12px 15px;min-height:0}
+#gList button{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:100%;text-align:left;min-height:0;gap:4px}
+#gList img{height:100%;width:100%;object-fit:contain;background:var(--mint);padding:3px}
+#gList span{display:flex;align-items:baseline;gap:7px;font-size:13px;white-space:nowrap}
+#gList i{font:11px Arial;color:var(--text)}
+#gList button[aria-pressed=true] img,#gList button:hover img{outline:1px solid var(--rust);outline-offset:-1px}
+#gList button[aria-pressed=true] span,#gList button[aria-pressed=true] i{color:var(--rust);font-weight:600}
+.gNotes{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-top:19px}
+.gNotes b{font-size:15px;font-weight:500}
+.gNotes p{font-size:14px;line-height:1.75;color:var(--text);margin:.4em 0}
+#gInfo{border-bottom:1px solid;white-space:nowrap;font-size:14px}
+@media(pointer:coarse){.gMouse{display:none}.gTouch{display:block}}
+@media(max-width:900px){
+.gLayout{display:flex;flex-direction:column;height:auto;gap:16px}
+#gStudio{height:clamp(380px,53svh,640px)}
+#gList{display:flex;overflow-x:auto;padding-bottom:6px;gap:11px;scroll-snap-type:x proximity}
+#gList button{height:99px;flex:0 0 120px;scroll-snap-align:center}
+#gList span{font-size:12px}
+.gNotes{margin-top:10px;flex-wrap:wrap}
+}
+@media(max-width:600px){
+.exhibit{padding-top:18px}.exhibit .exhead{margin:7px 0 12px}.exhibit h1{font-size:21px;letter-spacing:.02em}
+.gNav{gap:4px}.gNav button{width:33px;height:33px;font-size:18px}
+.gTools,.gTop{left:10px;right:10px;font-size:12px}.gTop{top:4px}.gTools{bottom:9px}
+.gMouse{display:none}.gTouch{display:block;font-size:11px}#gReset{width:49px;font-size:13px}
+#gCompare{flex-direction:column}
+#gPhoto{border-left:none;border-top:1px solid #83988f6e}
+#gPhoto img{height:90%}.gNotes{gap:4px}.gNotes p{font-size:13px}
+}

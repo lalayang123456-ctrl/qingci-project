@@ -148,7 +148,9 @@ nav [aria-current]:after{bottom:0}.util button{width:auto;min-width:34px}.util{g
 .shelf{height:auto;flex-direction:column;align-items:stretch}
 .switch{gap:30px;height:55px;border-bottom:1px solid var(--line)}.switch button{gap:5px}.switch sup{font-size:11px}
 .right{justify-content:space-between;height:54px}#filters{gap:clamp(10px,3.6vw,26px)}.filter>button{font-size:13.5px;gap:4px;letter-spacing:0}.switch-view{padding:0;margin:0;gap:8px}.switch-view:before{display:none}.switch-view svg{width:19px}
-.options{left:0;right:auto;width:min(230px,78vw);max-height:48svh;overflow:auto}.filter:nth-child(n+3) .options{left:auto;right:-10px}
+#filters{position:relative}.filter{position:static}
+.options{left:0;right:auto;width:min(230px,78vw);max-height:48svh;overflow:auto}
+.filter:nth-child(n+3) .options{left:auto;right:0;width:min(230px,100%)}
 #items,#items.art{padding:18px 0 36px;gap:22px 13px}.work .photo,.art .photo{aspect-ratio:auto;height:37vw}.art .work:first-child .photo{height:49vw}
 .byline{font-size:16px}.caption{margin-top:10px;gap:3px}.meta{font-size:12px;letter-spacing:0}.meta i{width:7px}.work .duration{font-size:11px;bottom:9px;left:9px;padding:4px 6px}
 .rows .work{gap:14px;padding:12px 0}.rows .photo{width:33vw;height:26vw}.rows .meta{flex-wrap:wrap}
